@@ -28,20 +28,14 @@ export default function Home() {
         <div className="container mx-auto px-4 py-20 md:py-32">
           <div className="text-center max-w-4xl mx-auto">
             <h2 className="text-4xl md:text-5xl font-bold font-headline bg-gradient-to-br from-primary via-accent to-blue-400 bg-clip-text text-transparent">
-              Multi-Agent AI Collaboration for the Software Development Lifecycle
+              Introducing Our Agents
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
               Our platform brings specialized AI agents together to streamline every step of your build process.
             </p>
           </div>
           
-          <div className="text-center mt-16">
-             <h3 className="text-3xl md:text-4xl font-bold font-headline text-foreground/90">
-               Meet Our Agents
-             </h3>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
             <AgentCard
               icon={<Code2 className="w-8 h-8" />}
               title="Coding Agent"
