@@ -9,6 +9,7 @@ import {
 } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { Button } from "./button";
 
 
 export const HeroParallax = ({
@@ -104,15 +105,22 @@ export const HeroParallax = ({
 
 export const Header = () => {
   return (
-    <div className="max-w-7xl relative mx-auto py-20 md:py-40 px-4 w-full  left-0 top-0">
+    <div className="max-w-7xl relative mx-auto py-10 md:py-20 px-4 w-full  left-0 top-0 text-center">
       <h1 className="text-2xl md:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-br from-primary via-accent to-blue-400">
         A Multi-Agent AI Platform <br /> for the full SDLC
       </h1>
-      <p className="max-w-2xl text-base md:text-xl mt-8 dark:text-neutral-200">
+      <p className="max-w-2xl mx-auto text-base md:text-xl mt-8 dark:text-neutral-200">
         We build beautiful products with the latest technologies and frameworks.
         We are a team of passionate developers and designers that love to build
         amazing products.
       </p>
+      <div className="mt-8">
+        <Link href="/dashboard">
+          <Button size="lg" className="bg-gradient-to-r from-primary to-accent text-primary-foreground hover:opacity-90 shadow-[0_0_20px_theme(colors.primary/0.5)] hover:shadow-[0_0_30px_theme(colors.primary/0.7)] transition-shadow duration-300">
+            Get Started
+          </Button>
+        </Link>
+      </div>
     </div>
   );
 };

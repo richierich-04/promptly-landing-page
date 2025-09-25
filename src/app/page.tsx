@@ -10,11 +10,6 @@ export default function Home() {
   return (
     <>
       <HeroParallax products={products} />
-      <div className="absolute top-4 right-4 z-[100]">
-        <Link href="/dashboard">
-          <Button className="bg-primary/80 text-primary-foreground hover:bg-primary">Get Started</Button>
-        </Link>
-      </div>
       <div className="bg-background relative z-20">
         <div className="container mx-auto px-4 py-20 md:py-32">
           <div className="text-center max-w-4xl mx-auto">
