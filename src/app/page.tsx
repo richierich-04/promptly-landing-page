@@ -98,6 +98,7 @@ const AgentCard = ({ icon, title, description, delay }: { icon: React.ReactNode,
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.5 }}
       transition={{ delay, duration: 0.5 }}
+      whileHover={{ y: -5, transition: { duration: 0.2 } }}
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
       className="relative p-6 bg-card/50 backdrop-blur-sm border border-border/20 rounded-xl text-center flex flex-col items-center"
