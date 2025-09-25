@@ -136,7 +136,8 @@ const AgentCard = ({ icon, title, description, delay }: { icon: React.ReactNode,
 
 const Footer = () => {
   return (
-    <footer className="bg-background border-t border-border/20 relative z-20">
+    <footer className="bg-background border-t border-transparent relative z-20">
+      <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent" />
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="flex flex-col gap-2">
@@ -290,5 +291,7 @@ export const products = [
       "https://aceternity.com/images/products/thumbnails/new/efreeinvoice.png",
   },
 ];
+
+    
 
     
