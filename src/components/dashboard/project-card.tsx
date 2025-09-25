@@ -42,7 +42,7 @@ export function ProjectCard({ project }: { project: Project }) {
       )}
     >
       <CardHeader className="flex flex-row items-start justify-between pb-2">
-        <CardTitle className="text-lg font-medium font-headline">
+        <CardTitle className="text-lg font-medium">
           {project.name}
         </CardTitle>
         <DropdownMenu>

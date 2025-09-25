@@ -38,7 +38,7 @@ export function ProjectsList() {
   return (
     <div className="bg-card/50 backdrop-blur-sm border border-border/50 rounded-lg h-full">
       <CardHeader>
-        <CardTitle className="font-headline text-2xl">My Projects</CardTitle>
+        <CardTitle className="text-2xl">My Projects</CardTitle>
         <CardDescription>
           Your collection of AI-generated prototypes.
         </CardDescription>

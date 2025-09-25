@@ -15,7 +15,7 @@ export default function Home() {
         <header className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center p-4 container mx-auto">
           <Link href="/" className="flex items-center gap-2">
             <Sparkles className="w-8 h-8 text-primary" />
-            <span className="text-xl font-bold font-headline">Neon Board</span>
+            <span className="text-xl font-bold">Neon Board</span>
           </Link>
           <Link href="/dashboard">
             <MovingBorderButton
@@ -33,7 +33,7 @@ export default function Home() {
       <div className="bg-background relative z-20">
         <div className="container mx-auto px-4 py-20 md:py-32">
           <div className="text-center max-w-4xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-bold font-headline bg-gradient-to-br from-primary via-accent to-blue-400 bg-clip-text text-transparent">
+            <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-br from-primary via-accent to-blue-400 bg-clip-text text-transparent">
               Introducing Our Agents
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
@@ -78,7 +78,7 @@ export default function Home() {
         </div>
 
         <div className="text-center container mx-auto px-4 pb-20 md:pb-32">
-          <h2 className="text-4xl md:text-6xl font-bold font-headline bg-gradient-to-br from-primary via-accent to-blue-400 bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-6xl font-bold bg-gradient-to-br from-primary via-accent to-blue-400 bg-clip-text text-transparent">
             Build Faster. Collaborate Smarter.
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -122,7 +122,7 @@ const AgentCard = ({ icon, title, description, delay }: { icon: React.ReactNode,
                 {icon}
             </div>
         </div>
-        <h3 className="text-xl font-headline font-semibold mb-2">{title}</h3>
+        <h3 className="text-xl font-semibold mb-2">{title}</h3>
         <p className="text-muted-foreground text-sm">{description}</p>
       
       <motion.div
@@ -143,13 +143,13 @@ const Footer = () => {
           <div className="flex flex-col gap-2">
             <Link href="/" className="flex items-center gap-2">
               <Sparkles className="w-8 h-8 text-primary" />
-              <span className="text-xl font-bold font-headline">Neon Board</span>
+              <span className="text-xl font-bold">Neon Board</span>
             </Link>
             <p className="text-muted-foreground text-sm">AI Agent Team Collaboration for Software Development</p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 col-span-3 gap-8">
             <div>
-              <h4 className="font-headline font-semibold mb-3">Product</h4>
+              <h4 className="font-semibold mb-3">Product</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><Link href="#" className="hover:text-primary transition-colors">Features</Link></li>
                 <li><Link href="#" className="hover:text-primary transition-colors">Pricing</Link></li>
@@ -158,7 +158,7 @@ const Footer = () => {
               </ul>
             </div>
             <div>
-              <h4 className="font-headline font-semibold mb-3">Company</h4>
+              <h4 className="font-semibold mb-3">Company</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><Link href="#" className="hover:text-primary transition-colors">About Us</Link></li>
                 <li><Link href="#" className="hover:text-primary transition-colors">Careers</Link></li>
@@ -167,7 +167,7 @@ const Footer = () => {
               </ul>
             </div>
             <div>
-              <h4 className="font-headline font-semibold mb-3">Resources</h4>
+              <h4 className="font-semibold mb-3">Resources</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><Link href="#" className="hover:text-primary transition-colors">Documentation</Link></li>
                 <li><Link href="#" className="hover:text-primary transition-colors">API Reference</Link></li>

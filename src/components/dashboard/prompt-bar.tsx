@@ -13,7 +13,7 @@ export function PromptBar() {
   return (
     <Card className="bg-card/50 backdrop-blur-sm border border-border/50 h-full">
       <CardHeader>
-        <CardTitle className="font-headline text-2xl">
+        <CardTitle className="text-2xl">
           Prototype an app with AI
         </CardTitle>
         <CardDescription>
