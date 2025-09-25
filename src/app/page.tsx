@@ -3,6 +3,8 @@ import React from "react";
 import { HeroParallax } from "@/components/ui/hero-parallax";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { Code2, Bug, TestTube, FileText, Rocket } from "lucide-react";
+import { motion } from "framer-motion";
 
 export default function Home() {
   return (
@@ -13,9 +15,92 @@ export default function Home() {
           <Button className="bg-primary/80 text-primary-foreground hover:bg-primary">Get Started</Button>
         </Link>
       </div>
+      <div className="bg-background relative z-20">
+        <div className="container mx-auto px-4 py-20 md:py-32">
+          <div className="text-center max-w-4xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-bold font-headline bg-gradient-to-br from-primary via-accent to-blue-400 bg-clip-text text-transparent">
+              Multi-Agent AI Collaboration for the Software Development Lifecycle
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              Our platform brings specialized AI agents together to streamline every step of your build process.
+            </p>
+          </div>
+
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+            <AgentCard
+              icon={<Code2 className="w-8 h-8" />}
+              title="Coding Agent"
+              description="Writes and optimizes your code in real time."
+              delay={0}
+            />
+            <AgentCard
+              icon={<TestTube className="w-8 h-8" />}
+              title="Testing Agent"
+              description="Automates test creation, execution, and reporting."
+              delay={0.1}
+            />
+            <AgentCard
+              icon={<Bug className="w-8 h-8" />}
+              title="Debugging Agent"
+              description="Finds and fixes bugs with intelligent recommendations."
+              delay={0.2}
+            />
+            <AgentCard
+              icon={<FileText className="w-8 h-8" />}
+              title="Documentation Agent"
+              description="Generates clear, developer-friendly docs instantly."
+              delay={0.3}
+            />
+            <AgentCard
+              icon={<Rocket className="w-8 h-8" />}
+              title="Deployment Agent"
+              description="Pushes your project live with seamless CI/CD support."
+              delay={0.4}
+            />
+          </div>
+        </div>
+
+        <div className="text-center container mx-auto px-4 pb-20 md:pb-32">
+          <h2 className="text-4xl md:text-6xl font-bold font-headline bg-gradient-to-br from-primary via-accent to-blue-400 bg-clip-text text-transparent">
+            Build Faster. Collaborate Smarter.
+          </h2>
+          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+            Let AI agents handle the heavy lifting, so you can focus on innovation.
+          </p>
+          <div className="mt-8">
+            <Link href="/dashboard">
+              <Button size="lg" className="bg-primary/90 text-primary-foreground hover:bg-primary shadow-[0_0_20px_theme(colors.primary/0.5)] hover:shadow-[0_0_30px_theme(colors.primary/0.7)] transition-shadow duration-300">
+                Get Started Free
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </div>
     </>
   );
 }
+
+const AgentCard = ({ icon, title, description, delay }: { icon: React.ReactNode, title: string, description: string, delay: number }) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.5 }}
+      transition={{ delay, duration: 0.5 }}
+      className="bg-card/50 backdrop-blur-sm border border-border/20 rounded-xl p-6 text-center flex flex-col items-center"
+    >
+      <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 border border-primary/20 shadow-[0_0_15px_-2px_hsl(var(--primary)/0.3)]">
+        <div className="text-primary">
+          {icon}
+        </div>
+      </div>
+      <h3 className="text-xl font-headline font-semibold mb-2">{title}</h3>
+      <p className="text-muted-foreground text-sm">{description}</p>
+    </motion.div>
+  );
+};
+
+
 export const products = [
   {
     title: "Moonbeam",
