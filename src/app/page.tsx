@@ -1,3 +1,4 @@
+
 "use client";
 import React from "react";
 import { HeroParallax } from "@/components/ui/hero-parallax";
@@ -39,35 +40,30 @@ export default function Home() {
               icon={<Code2 className="w-8 h-8" />}
               title="Coding Agent"
               description="Writes and optimizes your code in real time."
-              longDescription="Our AI coding partner understands your intent, helps refactor complex logic, and ensures your codebase adheres to best practices, accelerating development velocity."
               delay={0}
             />
             <AgentCard
               icon={<TestTube className="w-8 h-8" />}
               title="Testing Agent"
               description="Automates test creation, execution, and reporting."
-              longDescription="From unit tests to end-to-end integration tests, this agent intelligently generates test cases, identifies edge cases, and provides comprehensive reports to ensure code quality."
               delay={0.1}
             />
             <AgentCard
               icon={<Bug className="w-8 h-8" />}
               title="Debugging Agent"
               description="Finds and fixes bugs with intelligent recommendations."
-              longDescription="This agent analyzes stack traces, suggests potential fixes, and can even automatically patch common errors, reducing the time you spend on debugging."
               delay={0.2}
             />
             <AgentCard
               icon={<FileText className="w-8 h-8" />}
               title="Documentation Agent"
               description="Generates clear, developer-friendly docs instantly."
-              longDescription="Say goodbye to outdated documentation. This agent reads your code and comments to automatically generate and maintain clear, comprehensive, and easy-to-navigate docs."
               delay={0.3}
             />
             <AgentCard
               icon={<Rocket className="w-8 h-8" />}
               title="Deployment Agent"
               description="Pushes your project live with seamless CI/CD support."
-              longDescription="Integrate with your favorite hosting providers and let the deployment agent handle the entire CI/CD pipeline, from building and testing to a safe, staged rollout."
               delay={0.4}
             />
           </div>
@@ -93,7 +89,7 @@ export default function Home() {
   );
 }
 
-const AgentCard = ({ icon, title, description, longDescription, delay }: { icon: React.ReactNode, title: string, description: string, longDescription: string, delay: number }) => {
+const AgentCard = ({ icon, title, description, delay }: { icon: React.ReactNode, title: string, description: string, delay: number }) => {
   const [isHovered, setIsHovered] = React.useState(false);
 
   return (
@@ -104,34 +100,16 @@ const AgentCard = ({ icon, title, description, longDescription, delay }: { icon:
       transition={{ delay, duration: 0.5 }}
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
-      className="relative"
+      className="relative p-6 bg-card/50 backdrop-blur-sm border border-border/20 rounded-xl text-center flex flex-col items-center"
     >
-      <motion.div
-        animate={{ height: isHovered ? 'auto' : '13rem' }}
-        className="bg-card/50 backdrop-blur-sm border border-border/20 rounded-xl p-6 text-center flex flex-col items-center relative overflow-hidden h-[13rem]"
-      >
-        <motion.div
-          animate={{ scale: isHovered ? 1.1 : 1, y: isHovered ? -10 : 0 }}
-          transition={{ duration: 0.3 }}
-        >
-          <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 border border-primary/20 shadow-[0_0_15px_-2px_hsl(var(--primary)/0.3)]">
+        <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 border border-primary/20 shadow-[0_0_15px_-2px_hsl(var(--primary)/0.3)]">
             <div className="text-primary">
-              {icon}
+                {icon}
             </div>
-          </div>
-          <h3 className="text-xl font-headline font-semibold mb-2">{title}</h3>
-          <p className="text-muted-foreground text-sm">{description}</p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : 20 }}
-          transition={{ duration: 0.3, delay: 0.1 }}
-          className="mt-4"
-        >
-          <p className="text-muted-foreground text-sm">{longDescription}</p>
-        </motion.div>
-      </motion.div>
+        </div>
+        <h3 className="text-xl font-headline font-semibold mb-2">{title}</h3>
+        <p className="text-muted-foreground text-sm">{description}</p>
+      
       <motion.div
         animate={{ opacity: isHovered ? 1 : 0 }}
         transition={{ duration: 0.4 }}
@@ -237,3 +215,5 @@ export const products = [
       "https://aceternity.com/images/products/thumbnails/new/efreeinvoice.png",
   },
 ];
+
+    
