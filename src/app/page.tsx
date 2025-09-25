@@ -24,8 +24,9 @@ const GoogleIcon = () => (
 
 export default function Home() {
   return (
-    <>
-      <div className="relative">
+    <div className="min-h-screen w-full bg-background bg-dot-white/[0.1] relative overflow-hidden">
+      <div className="absolute pointer-events-none inset-0 flex items-center justify-center bg-background [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
+      <div className="relative z-10">
         <header className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center p-4 container mx-auto">
           <Link href="/" className="flex items-center gap-2">
             <Sparkles className="w-8 h-8 text-primary" />
@@ -102,136 +103,137 @@ export default function Home() {
           </Dialog>
         </header>
         <HeroParallax products={products} />
-      </div>
-      <div className="bg-background relative z-20">
-        <div className="container mx-auto px-4 py-20 md:py-32">
-          <div className="text-center max-w-4xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-br from-primary via-accent to-blue-400 bg-clip-text text-transparent">
-              Introducing Our Agents
-            </h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              Our platform brings specialized AI agents together to streamline every step of your build process.
-            </p>
+      
+        <div className="bg-transparent relative z-20">
+          <div className="container mx-auto px-4 py-20 md:py-32">
+            <div className="text-center max-w-4xl mx-auto">
+              <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-br from-primary via-accent to-blue-400 bg-clip-text text-transparent">
+                Introducing Our Agents
+              </h2>
+              <p className="mt-4 text-lg text-muted-foreground">
+                Our platform brings specialized AI agents together to streamline every step of your build process.
+              </p>
+            </div>
+            
+            <motion.div
+              whileInView={{ y: -5, transition: { duration: 0.2 } }}
+              className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+              <AgentCard
+                icon={<Code2 className="w-8 h-8" />}
+                title="Coding Agent"
+                description="Writes and optimizes your code in real time."
+                delay={0}
+              />
+              <AgentCard
+                icon={<TestTube className="w-8 h-8" />}
+                title="Testing Agent"
+                description="Automates test creation, execution, and reporting."
+                delay={0.1}
+              />
+              <AgentCard
+                icon={<Bug className="w-8 h-8" />}
+                title="Debugging Agent"
+                description="Finds and fixes bugs with intelligent recommendations."
+                delay={0.2}
+              />
+              <AgentCard
+                icon={<FileText className="w-8 h-8" />}
+                title="Documentation Agent"
+                description="Generates clear, developer-friendly docs instantly."
+                delay={0.3}
+              />
+              <AgentCard
+                icon={<Rocket className="w-8 h-8" />}
+                title="Deployment Agent"
+                description="Pushes your project live with seamless CI/CD support."
+                delay={0.4}
+              />
+            </motion.div>
           </div>
-          
-          <motion.div
-            whileInView={{ y: -5, transition: { duration: 0.2 } }}
-            className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-            <AgentCard
-              icon={<Code2 className="w-8 h-8" />}
-              title="Coding Agent"
-              description="Writes and optimizes your code in real time."
-              delay={0}
-            />
-            <AgentCard
-              icon={<TestTube className="w-8 h-8" />}
-              title="Testing Agent"
-              description="Automates test creation, execution, and reporting."
-              delay={0.1}
-            />
-            <AgentCard
-              icon={<Bug className="w-8 h-8" />}
-              title="Debugging Agent"
-              description="Finds and fixes bugs with intelligent recommendations."
-              delay={0.2}
-            />
-            <AgentCard
-              icon={<FileText className="w-8 h-8" />}
-              title="Documentation Agent"
-              description="Generates clear, developer-friendly docs instantly."
-              delay={0.3}
-            />
-            <AgentCard
-              icon={<Rocket className="w-8 h-8" />}
-              title="Deployment Agent"
-              description="Pushes your project live with seamless CI/CD support."
-              delay={0.4}
-            />
-          </motion.div>
-        </div>
 
-        <div className="text-center container mx-auto px-4 pb-20 md:pb-32">
-          <h2 className="text-4xl md:text-6xl font-bold bg-gradient-to-br from-primary via-accent to-blue-400 bg-clip-text text-transparent">
-            Build Faster. Collaborate Smarter.
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Let AI agents handle the heavy lifting, so you can focus on innovation.
-          </p>
-          <div className="mt-8">
-            <Dialog>
-              <DialogTrigger asChild>
-                <MovingBorderButton
-                  as="button"
-                  containerClassName="h-11 w-auto"
-                  borderRadius="0.5rem"
-                  borderClassName="bg-[radial-gradient(var(--dark-purple)_40%,transparent_60%)]"
-                  className="bg-primary/90 text-primary-foreground hover:bg-primary shadow-[0_0_20px_theme(colors.primary/0.5)] hover:shadow-[0_0_30px_theme(colors.primary/0.7)] transition-shadow duration-300 px-8 py-2 rounded-md text-sm font-medium"
-                >
-                  Get Started Free
-                </MovingBorderButton>
-              </DialogTrigger>
-              <DialogContent className="sm:max-w-md bg-card/80 backdrop-blur-sm border-border/20 p-0 overflow-hidden">
-                <div className="relative p-8">
-                  <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-primary via-accent to-blue-400 opacity-20 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
-                  <div className="absolute inset-px rounded-lg bg-card" />
-                  <div className="relative">
-                    <DialogHeader className="text-center items-center mb-6">
-                      <DialogTitle className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-br from-primary via-accent to-blue-400">
-                        Welcome to Neon Board
-                      </DialogTitle>
-                      <DialogDescription>
-                        Sign in to your account to continue.
-                      </DialogDescription>
-                    </DialogHeader>
+          <div className="text-center container mx-auto px-4 pb-20 md:pb-32">
+            <h2 className="text-4xl md:text-6xl font-bold bg-gradient-to-br from-primary via-accent to-blue-400 bg-clip-text text-transparent">
+              Build Faster. Collaborate Smarter.
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+              Let AI agents handle the heavy lifting, so you can focus on innovation.
+            </p>
+            <div className="mt-8">
+              <Dialog>
+                <DialogTrigger asChild>
+                  <MovingBorderButton
+                    as="button"
+                    containerClassName="h-11 w-auto"
+                    borderRadius="0.5rem"
+                    borderClassName="bg-[radial-gradient(var(--dark-purple)_40%,transparent_60%)]"
+                    className="bg-primary/90 text-primary-foreground hover:bg-primary shadow-[0_0_20px_theme(colors.primary/0.5)] hover:shadow-[0_0_30px_theme(colors.primary/0.7)] transition-shadow duration-300 px-8 py-2 rounded-md text-sm font-medium"
+                  >
+                    Get Started Free
+                  </MovingBorderButton>
+                </DialogTrigger>
+                <DialogContent className="sm:max-w-md bg-card/80 backdrop-blur-sm border-border/20 p-0 overflow-hidden">
+                  <div className="relative p-8">
+                    <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-primary via-accent to-blue-400 opacity-20 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
+                    <div className="absolute inset-px rounded-lg bg-card" />
+                    <div className="relative">
+                      <DialogHeader className="text-center items-center mb-6">
+                        <DialogTitle className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-br from-primary via-accent to-blue-400">
+                          Welcome to Neon Board
+                        </DialogTitle>
+                        <DialogDescription>
+                          Sign in to your account to continue.
+                        </DialogDescription>
+                      </DialogHeader>
 
-                    <form className="space-y-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="email-2">Email</Label>
-                        <Input id="email-2" type="email" placeholder="alex@example.com" />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="password-2">Password</Label>
-                        <Input id="password-2" type="password" />
-                      </div>
-                      <Button asChild type="submit" className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground hover:scale-105 hover:shadow-lg transition-all duration-300">
-                        <Link href="/dashboard">Sign In</Link>
-                      </Button>
-                    </form>
+                      <form className="space-y-4">
+                        <div className="space-y-2">
+                          <Label htmlFor="email-2">Email</Label>
+                          <Input id="email-2" type="email" placeholder="alex@example.com" />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="password-2">Password</Label>
+                          <Input id="password-2" type="password" />
+                        </div>
+                        <Button asChild type="submit" className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground hover:scale-105 hover:shadow-lg transition-all duration-300">
+                          <Link href="/dashboard">Sign In</Link>
+                        </Button>
+                      </form>
 
-                    <div className="relative my-6">
-                      <div className="absolute inset-0 flex items-center">
-                        <span className="w-full border-t border-border/50" />
+                      <div className="relative my-6">
+                        <div className="absolute inset-0 flex items-center">
+                          <span className="w-full border-t border-border/50" />
+                        </div>
+                        <div className="relative flex justify-center text-xs uppercase">
+                          <span className="bg-card px-2 text-muted-foreground">
+                            Or continue with
+                          </span>
+                        </div>
                       </div>
-                      <div className="relative flex justify-center text-xs uppercase">
-                        <span className="bg-card px-2 text-muted-foreground">
-                          Or continue with
-                        </span>
-                      </div>
-                    </div>
 
-                    <div className="flex flex-col gap-4">
-                      <Button asChild variant="outline" className="w-full">
-                        <Link href="/dashboard">
-                          <GoogleIcon />
-                          Continue with Google
-                        </Link>
-                      </Button>
-                      <Button asChild variant="outline" className="w-full">
-                        <Link href="/dashboard">
-                          <Github className="mr-2 h-5 w-5" />
-                          Continue with GitHub
-                        </Link>
-                      </Button>
+                      <div className="flex flex-col gap-4">
+                        <Button asChild variant="outline" className="w-full">
+                          <Link href="/dashboard">
+                            <GoogleIcon />
+                            Continue with Google
+                          </Link>
+                        </Button>
+                        <Button asChild variant="outline" className="w-full">
+                          <Link href="/dashboard">
+                            <Github className="mr-2 h-5 w-5" />
+                            Continue with GitHub
+                          </Link>
+                        </Button>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </DialogContent>
-            </Dialog>
+                </DialogContent>
+              </Dialog>
+            </div>
           </div>
         </div>
+        <Footer />
       </div>
-      <Footer />
-    </>
+    </div>
   );
 }
 
@@ -268,7 +270,7 @@ const AgentCard = ({ icon, title, description, delay }: { icon: React.ReactNode,
 
 const Footer = () => {
   return (
-    <footer className="bg-background border-t border-transparent relative z-20">
+    <footer className="bg-transparent border-t border-transparent relative z-20">
       <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent" />
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
@@ -423,11 +425,5 @@ export const products = [
       "https://aceternity.com/images/products/thumbnails/new/efreeinvoice.png",
   },
 ];
-
-    
-
-    
-
-
 
     
