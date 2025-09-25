@@ -81,7 +81,7 @@ export default function Home() {
               The minds behind the innovation.
             </p>
           </div>
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-2">
+          <div className="mt-16 flex flex-col md:flex-row justify-center items-center gap-8 md:-space-x-8">
             <TeamMemberCard
               name="Richita Patnaik"
               imageUrl="https://picsum.photos/seed/cat1/300/300"
@@ -279,3 +279,4 @@ export const products = [
     
 
     
+
