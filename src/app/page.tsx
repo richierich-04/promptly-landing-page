@@ -4,7 +4,7 @@ import React from "react";
 import { HeroParallax } from "@/components/ui/hero-parallax";
 import Link from "next/link";
 import { Button as MovingBorderButton } from "@/components/ui/moving-border";
-import { Code2, Bug, TestTube, FileText, Rocket, Sparkles } from "lucide-react";
+import { Code2, Bug, TestTube, FileText, Rocket, Sparkles, Twitter, Github, Linkedin } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 
@@ -98,6 +98,7 @@ export default function Home() {
           </div>
         </div>
       </div>
+      <Footer />
     </>
   );
 }
@@ -133,30 +134,66 @@ const AgentCard = ({ icon, title, description, delay }: { icon: React.ReactNode,
   );
 };
 
-const TeamMemberCard = ({ name, imageUrl, imageHint, delay }: { name: string, imageUrl: string, imageHint: string, delay: number }) => {
+const Footer = () => {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.5 }}
-      transition={{ duration: 0.5, delay }}
-      className="flex flex-col items-center text-center"
-    >
-      <div className="relative w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden shadow-lg mb-4 border-4 border-primary/20">
-        <Image
-          src={imageUrl}
-          alt={name}
-          width={200}
-          height={200}
-          data-ai-hint={imageHint}
-          className="object-cover w-full h-full"
-        />
+    <footer className="bg-background border-t border-border/20 relative z-20">
+      <div className="container mx-auto px-4 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="flex flex-col gap-2">
+            <Link href="/" className="flex items-center gap-2">
+              <Sparkles className="w-8 h-8 text-primary" />
+              <span className="text-xl font-bold font-headline">Neon Board</span>
+            </Link>
+            <p className="text-muted-foreground text-sm">AI Agent Team Collaboration for Software Development</p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 col-span-3 gap-8">
+            <div>
+              <h4 className="font-headline font-semibold mb-3">Product</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li><Link href="#" className="hover:text-primary transition-colors">Features</Link></li>
+                <li><Link href="#" className="hover:text-primary transition-colors">Pricing</Link></li>
+                <li><Link href="#" className="hover:text-primary transition-colors">Integrations</Link></li>
+                <li><Link href="#" className="hover:text-primary transition-colors">Changelog</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-headline font-semibold mb-3">Company</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li><Link href="#" className="hover:text-primary transition-colors">About Us</Link></li>
+                <li><Link href="#" className="hover:text-primary transition-colors">Careers</Link></li>
+                <li><Link href="#" className="hovertext-primary transition-colors">Blog</Link></li>
+                <li><Link href="#" className="hover:text-primary transition-colors">Contact</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-headline font-semibold mb-3">Resources</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li><Link href="#" className="hover:text-primary transition-colors">Documentation</Link></li>
+                <li><Link href="#" className="hover:text-primary transition-colors">API Reference</Link></li>
+                <li><Link href="#" className="hover:text-primary transition-colors">Community</Link></li>
+                <li><Link href="#" className="hover:text-primary transition-colors">Support</Link></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div className="mt-8 pt-8 border-t border-border/20 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-sm text-muted-foreground">&copy; {new Date().getFullYear()} Neon Board. All rights reserved.</p>
+          <div className="flex gap-4">
+            <Link href="#" aria-label="Twitter" className="text-muted-foreground hover:text-primary transition-colors">
+              <Twitter className="w-5 h-5" />
+            </Link>
+            <Link href="#" aria-label="GitHub" className="text-muted-foreground hover:text-primary transition-colors">
+              <Github className="w-5 h-5" />
+            </Link>
+            <Link href="#" aria-label="LinkedIn" className="text-muted-foreground hover:text-primary transition-colors">
+              <Linkedin className="w-5 h-5" />
+            </Link>
+          </div>
+        </div>
       </div>
-      <h3 className="text-xl font-headline font-semibold">{name}</h3>
-    </motion.div>
-  );
+    </footer>
+  )
 }
-
 
 export const products = [
   {
@@ -253,3 +290,5 @@ export const products = [
       "https://aceternity.com/images/products/thumbnails/new/efreeinvoice.png",
   },
 ];
+
+    
