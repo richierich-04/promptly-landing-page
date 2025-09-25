@@ -36,7 +36,9 @@ export default function Home() {
             </p>
           </div>
           
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+          <motion.div
+            whileInView={{ y: -5, transition: { duration: 0.2 } }}
+            className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
             <AgentCard
               icon={<Code2 className="w-8 h-8" />}
               title="Coding Agent"
@@ -67,7 +69,7 @@ export default function Home() {
               description="Pushes your project live with seamless CI/CD support."
               delay={0.4}
             />
-          </div>
+          </motion.div>
         </div>
 
         <div className="container mx-auto px-4 py-20 md:py-32">
@@ -79,23 +81,23 @@ export default function Home() {
               The minds behind the innovation.
             </p>
           </div>
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-2">
             <TeamMemberCard
               name="Richita Patnaik"
-              imageUrl="https://picsum.photos/seed/richita/300/300"
-              imageHint="woman smiling"
+              imageUrl="https://picsum.photos/seed/cat1/300/300"
+              imageHint="cute cat"
               delay={0}
             />
             <TeamMemberCard
               name="Om Prakash reddy"
-              imageUrl="https://picsum.photos/seed/om/300/300"
-              imageHint="man developer"
+              imageUrl="https://picsum.photos/seed/cat2/300/300"
+              imageHint="cute cat"
               delay={0.2}
             />
             <TeamMemberCard
               name="Adham ansari"
-              imageUrl="https://picsum.photos/seed/adham/300/300"
-              imageHint="man engineer"
+              imageUrl="https://picsum.photos/seed/cat3/300/300"
+              imageHint="cute cat"
               delay={0.4}
             />
           </div>
