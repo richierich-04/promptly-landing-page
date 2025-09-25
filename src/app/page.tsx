@@ -3,7 +3,7 @@
 import React from "react";
 import { HeroParallax } from "@/components/ui/hero-parallax";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { Button as MovingBorderButton } from "@/components/ui/moving-border";
 import { Code2, Bug, TestTube, FileText, Rocket, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -18,9 +18,14 @@ export default function Home() {
             <span className="text-xl font-bold font-headline">Neon Board</span>
           </Link>
           <Link href="/dashboard">
-            <Button size="lg" className="bg-gradient-to-r from-primary to-accent text-primary-foreground hover:scale-105 hover:shadow-lg transition-all duration-300">
+            <MovingBorderButton
+              as="button"
+              containerClassName="h-11 w-auto"
+              borderRadius="0.5rem"
+              className="bg-gradient-to-r from-primary to-accent text-primary-foreground hover:scale-105 hover:shadow-lg transition-all duration-300 px-8 py-2 rounded-md text-sm font-medium"
+            >
               Get Started
-            </Button>
+            </MovingBorderButton>
           </Link>
         </header>
         <HeroParallax products={products} />
@@ -113,9 +118,14 @@ export default function Home() {
           </p>
           <div className="mt-8">
             <Link href="/dashboard">
-              <Button size="lg" className="bg-primary/90 text-primary-foreground hover:bg-primary shadow-[0_0_20px_theme(colors.primary/0.5)] hover:shadow-[0_0_30px_theme(colors.primary/0.7)] transition-shadow duration-300">
+              <MovingBorderButton
+                as="button"
+                containerClassName="h-11 w-auto"
+                borderRadius="0.5rem"
+                className="bg-primary/90 text-primary-foreground hover:bg-primary shadow-[0_0_20px_theme(colors.primary/0.5)] hover:shadow-[0_0_30px_theme(colors.primary/0.7)] transition-shadow duration-300 px-8 py-2 rounded-md text-sm font-medium"
+                >
                 Get Started Free
-              </Button>
+              </MovingBorderButton>
             </Link>
           </div>
         </div>
@@ -275,9 +285,3 @@ export const products = [
       "https://aceternity.com/images/products/thumbnails/new/efreeinvoice.png",
   },
 ];
-
-    
-
-    
-
-

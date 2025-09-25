@@ -15,6 +15,8 @@ function addVariablesForColors({addBase, theme}: any) {
   });
 }
 
+const svgToDataUri = require("mini-svg-data-uri");
+
 export default {
   darkMode: ['class'],
   content: [
@@ -144,21 +146,3 @@ export default {
     },
   ],
 } satisfies Config;
-
-function svgToDataUri(svg: string) {
-  const
-    // eslint-disable-next-line
-    replacer = (char: string) => {
-      switch (char) {
-        case '<':
-          return '%3C';
-        case '>':
-          return '%3E';
-        case '#':
-          return '%23';
-        default:
-          return char;
-      }
-    };
-  return `data:image/svg+xml,${svg.replace(/["#<>]/g, replacer)}`;
-}
