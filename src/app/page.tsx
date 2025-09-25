@@ -9,6 +9,8 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 const GoogleIcon = () => (
   <svg className="w-5 h-5 mr-2" viewBox="0 0 48 48">
@@ -16,7 +18,6 @@ const GoogleIcon = () => (
     <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z" />
     <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.222,0-9.657-3.356-11.303-8H6.306C9.656,39.663,16.318,44,24,44z" />
     <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571l6.19,5.238C42.022,35.242,44,30.038,44,24C44,22.659,43.862,21.35,43.611,20.083z" />
-d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12s5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24s8.955,20,20,20s20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z" />
   </svg>
 );
 
@@ -42,26 +43,60 @@ export default function Home() {
                 Get Started
               </MovingBorderButton>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-md bg-card/80 backdrop-blur-sm border-border/20">
-              <DialogHeader className="text-center items-center">
-                <DialogTitle className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-br from-primary via-accent to-blue-400">Get Started</DialogTitle>
-                <DialogDescription>
-                  Choose a provider to sign up or log in.
-                </DialogDescription>
-              </DialogHeader>
-              <div className="flex flex-col gap-4 mt-4">
-                <Button asChild variant="outline" className="w-full">
-                  <Link href="/dashboard">
-                    <GoogleIcon />
-                    Continue with Google
-                  </Link>
-                </Button>
-                <Button asChild variant="outline" className="w-full">
-                  <Link href="/dashboard">
-                    <Github className="mr-2 h-5 w-5" />
-                    Continue with GitHub
-                  </Link>
-                </Button>
+            <DialogContent className="sm:max-w-md bg-card/80 backdrop-blur-sm border-border/20 p-0 overflow-hidden">
+              <div className="relative p-8">
+                <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-primary via-accent to-blue-400 opacity-20 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
+                <div className="absolute inset-px rounded-lg bg-card" />
+                <div className="relative">
+                  <DialogHeader className="text-center items-center mb-6">
+                    <DialogTitle className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-br from-primary via-accent to-blue-400">
+                      Welcome to Neon Board
+                    </DialogTitle>
+                    <DialogDescription>
+                      Sign in to your account to continue.
+                    </DialogDescription>
+                  </DialogHeader>
+
+                  <form className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email</Label>
+                      <Input id="email" type="email" placeholder="alex@example.com" />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="password">Password</Label>
+                      <Input id="password" type="password" />
+                    </div>
+                    <Button asChild type="submit" className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground hover:scale-105 hover:shadow-lg transition-all duration-300">
+                      <Link href="/dashboard">Sign In</Link>
+                    </Button>
+                  </form>
+
+                  <div className="relative my-6">
+                    <div className="absolute inset-0 flex items-center">
+                      <span className="w-full border-t border-border/50" />
+                    </div>
+                    <div className="relative flex justify-center text-xs uppercase">
+                      <span className="bg-card px-2 text-muted-foreground">
+                        Or continue with
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-4">
+                    <Button asChild variant="outline" className="w-full">
+                      <Link href="/dashboard">
+                        <GoogleIcon />
+                        Continue with Google
+                      </Link>
+                    </Button>
+                    <Button asChild variant="outline" className="w-full">
+                      <Link href="/dashboard">
+                        <Github className="mr-2 h-5 w-5" />
+                        Continue with GitHub
+                      </Link>
+                    </Button>
+                  </div>
+                </div>
               </div>
             </DialogContent>
           </Dialog>
@@ -135,26 +170,60 @@ export default function Home() {
                   Get Started Free
                 </MovingBorderButton>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-md bg-card/80 backdrop-blur-sm border-border/20">
-                <DialogHeader className="text-center items-center">
-                  <DialogTitle className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-br from-primary via-accent to-blue-400">Get Started</DialogTitle>
-                  <DialogDescription>
-                    Choose a provider to sign up or log in.
-                  </DialogDescription>
-                </DialogHeader>
-                <div className="flex flex-col gap-4 mt-4">
-                  <Button asChild variant="outline" className="w-full">
-                    <Link href="/dashboard">
-                      <GoogleIcon />
-                      Continue with Google
-                    </Link>
-                  </Button>
-                  <Button asChild variant="outline" className="w-full">
-                    <Link href="/dashboard">
-                      <Github className="mr-2 h-5 w-5" />
-                      Continue with GitHub
-                    </Link>
-                  </Button>
+              <DialogContent className="sm:max-w-md bg-card/80 backdrop-blur-sm border-border/20 p-0 overflow-hidden">
+                <div className="relative p-8">
+                  <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-primary via-accent to-blue-400 opacity-20 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
+                  <div className="absolute inset-px rounded-lg bg-card" />
+                  <div className="relative">
+                    <DialogHeader className="text-center items-center mb-6">
+                      <DialogTitle className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-br from-primary via-accent to-blue-400">
+                        Welcome to Neon Board
+                      </DialogTitle>
+                      <DialogDescription>
+                        Sign in to your account to continue.
+                      </DialogDescription>
+                    </DialogHeader>
+
+                    <form className="space-y-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="email-2">Email</Label>
+                        <Input id="email-2" type="email" placeholder="alex@example.com" />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="password-2">Password</Label>
+                        <Input id="password-2" type="password" />
+                      </div>
+                      <Button asChild type="submit" className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground hover:scale-105 hover:shadow-lg transition-all duration-300">
+                        <Link href="/dashboard">Sign In</Link>
+                      </Button>
+                    </form>
+
+                    <div className="relative my-6">
+                      <div className="absolute inset-0 flex items-center">
+                        <span className="w-full border-t border-border/50" />
+                      </div>
+                      <div className="relative flex justify-center text-xs uppercase">
+                        <span className="bg-card px-2 text-muted-foreground">
+                          Or continue with
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-4">
+                      <Button asChild variant="outline" className="w-full">
+                        <Link href="/dashboard">
+                          <GoogleIcon />
+                          Continue with Google
+                        </Link>
+                      </Button>
+                      <Button asChild variant="outline" className="w-full">
+                        <Link href="/dashboard">
+                          <Github className="mr-2 h-5 w-5" />
+                          Continue with GitHub
+                        </Link>
+                      </Button>
+                    </div>
+                  </div>
                 </div>
               </DialogContent>
             </Dialog>
@@ -359,3 +428,6 @@ export const products = [
 
     
 
+
+
+    
