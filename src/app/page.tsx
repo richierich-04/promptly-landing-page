@@ -77,38 +77,6 @@ export default function Home() {
           </motion.div>
         </div>
 
-        <div className="container mx-auto px-4 py-20 md:py-32">
-          <div className="text-center max-w-4xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-bold font-headline bg-gradient-to-br from-primary via-accent to-blue-400 bg-clip-text text-transparent">
-              Meet the Team
-            </h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              The minds behind the innovation.
-            </p>
-          </div>
-          <div className="mt-16 flex flex-col md:flex-row justify-center items-center gap-8 md:-space-x-8">
-            <TeamMemberCard
-              name="Richita Patnaik"
-              imageUrl="https://picsum.photos/seed/cat1/300/300"
-              imageHint="cute cat"
-              delay={0}
-            />
-            <TeamMemberCard
-              name="Om Prakash reddy"
-              imageUrl="https://picsum.photos/seed/cat2/300/300"
-              imageHint="cute cat"
-              delay={0.2}
-            />
-            <TeamMemberCard
-              name="Adham ansari"
-              imageUrl="https://picsum.photos/seed/cat3/300/300"
-              imageHint="cute cat"
-              delay={0.4}
-            />
-          </div>
-        </div>
-
-
         <div className="text-center container mx-auto px-4 pb-20 md:pb-32">
           <h2 className="text-4xl md:text-6xl font-bold font-headline bg-gradient-to-br from-primary via-accent to-blue-400 bg-clip-text text-transparent">
             Build Faster. Collaborate Smarter.
