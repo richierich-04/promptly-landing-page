@@ -84,16 +84,19 @@ export default function Home() {
               name="Richita Patnaik"
               imageUrl="https://picsum.photos/seed/richita/300/300"
               imageHint="woman smiling"
+              delay={0}
             />
             <TeamMemberCard
               name="Om Prakash reddy"
               imageUrl="https://picsum.photos/seed/om/300/300"
               imageHint="man developer"
+              delay={0.2}
             />
             <TeamMemberCard
               name="Adham ansari"
               imageUrl="https://picsum.photos/seed/adham/300/300"
               imageHint="man engineer"
+              delay={0.4}
             />
           </div>
         </div>
@@ -150,13 +153,13 @@ const AgentCard = ({ icon, title, description, delay }: { icon: React.ReactNode,
   );
 };
 
-const TeamMemberCard = ({ name, imageUrl, imageHint }: { name: string, imageUrl: string, imageHint: string }) => {
+const TeamMemberCard = ({ name, imageUrl, imageHint, delay }: { name: string, imageUrl: string, imageHint: string, delay: number }) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.5 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.5, delay }}
       className="flex flex-col items-center text-center"
     >
       <div className="relative w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden shadow-lg mb-4 border-4 border-primary/20">
@@ -270,5 +273,7 @@ export const products = [
       "https://aceternity.com/images/products/thumbnails/new/efreeinvoice.png",
   },
 ];
+
+    
 
     
