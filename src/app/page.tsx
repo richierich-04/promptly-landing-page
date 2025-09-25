@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Code2, Bug, TestTube, FileText, Rocket, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 export default function Home() {
   return (
@@ -69,6 +70,35 @@ export default function Home() {
           </div>
         </div>
 
+        <div className="container mx-auto px-4 py-20 md:py-32">
+          <div className="text-center max-w-4xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-bold font-headline bg-gradient-to-br from-primary via-accent to-blue-400 bg-clip-text text-transparent">
+              Meet the Team
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              The minds behind the innovation.
+            </p>
+          </div>
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <TeamMemberCard
+              name="Richita Patnaik"
+              imageUrl="https://picsum.photos/seed/richita/300/300"
+              imageHint="woman smiling"
+            />
+            <TeamMemberCard
+              name="Om Prakash reddy"
+              imageUrl="https://picsum.photos/seed/om/300/300"
+              imageHint="man developer"
+            />
+            <TeamMemberCard
+              name="Adham ansari"
+              imageUrl="https://picsum.photos/seed/adham/300/300"
+              imageHint="man engineer"
+            />
+          </div>
+        </div>
+
+
         <div className="text-center container mx-auto px-4 pb-20 md:pb-32">
           <h2 className="text-4xl md:text-6xl font-bold font-headline bg-gradient-to-br from-primary via-accent to-blue-400 bg-clip-text text-transparent">
             Build Faster. Collaborate Smarter.
@@ -119,6 +149,30 @@ const AgentCard = ({ icon, title, description, delay }: { icon: React.ReactNode,
     </motion.div>
   );
 };
+
+const TeamMemberCard = ({ name, imageUrl, imageHint }: { name: string, imageUrl: string, imageHint: string }) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.5 }}
+      transition={{ duration: 0.5 }}
+      className="flex flex-col items-center text-center"
+    >
+      <div className="relative w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden shadow-lg mb-4 border-4 border-primary/20">
+        <Image
+          src={imageUrl}
+          alt={name}
+          width={200}
+          height={200}
+          data-ai-hint={imageHint}
+          className="object-cover w-full h-full"
+        />
+      </div>
+      <h3 className="text-xl font-headline font-semibold">{name}</h3>
+    </motion.div>
+  );
+}
 
 
 export const products = [
