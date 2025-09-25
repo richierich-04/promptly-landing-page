@@ -1,3 +1,4 @@
+
 "use client";
 import React from "react";
 import {
@@ -53,7 +54,7 @@ export const HeroParallax = ({
     springConfig
   );
   const translateY = useSpring(
-    useTransform(scrollYProgress, [0, 0.2], [-700, 300]),
+    useTransform(scrollYProgress, [0, 0.2], [-700, 500]),
     springConfig
   );
   return (
@@ -107,12 +108,10 @@ export const Header = () => {
   return (
     <div className="max-w-7xl relative mx-auto py-10 md:py-20 px-4 w-full  left-0 top-0 text-center">
       <h1 className="text-2xl md:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-br from-primary via-accent to-blue-400">
-        A Multi-Agent AI Platform <br /> for the full SDLC
+        AI Agent Team Collaboration <br /> for Software Development
       </h1>
       <p className="max-w-2xl mx-auto text-base md:text-xl mt-8 dark:text-neutral-200">
-        We build beautiful products with the latest technologies and frameworks.
-        We are a team of passionate developers and designers that love to build
-        amazing products.
+        Assemble and manage a team of specialized AI agents to accelerate your software development lifecycle.
       </p>
     </div>
   );
