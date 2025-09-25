@@ -34,8 +34,14 @@ export default function Home() {
               Our platform brings specialized AI agents together to streamline every step of your build process.
             </p>
           </div>
+          
+          <div className="text-center mt-16">
+             <h3 className="text-3xl md:text-4xl font-bold font-headline text-foreground/90">
+               Meet Our Agents
+             </h3>
+          </div>
 
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
             <AgentCard
               icon={<Code2 className="w-8 h-8" />}
               title="Coding Agent"
