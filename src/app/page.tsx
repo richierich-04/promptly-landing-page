@@ -238,31 +238,24 @@ export default function Home() {
 }
 
 const AgentCard = ({ icon, title, description, delay }: { icon: React.ReactNode, title: string, description: string, delay: number }) => {
-  const [isHovered, setIsHovered] = React.useState(false);
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.5 }}
       transition={{ delay, duration: 0.5 }}
-      whileHover={{ y: -5, transition: { duration: 0.2 } }}
-      onHoverStart={() => setIsHovered(true)}
-      onHoverEnd={() => setIsHovered(false)}
-      className="relative p-6 bg-card/50 backdrop-blur-sm border border-transparent rounded-xl text-center flex flex-col items-center"
+      className="relative p-px overflow-hidden rounded-xl"
     >
-      <motion.div
-        animate={{ opacity: isHovered ? 1 : 0 }}
-        transition={{ duration: 0.4 }}
-        className="absolute -inset-px rounded-xl border-2 border-transparent bg-gradient-to-r from-primary/50 via-accent/50 to-blue-400/50 [mask-image:radial-gradient(ellipse_at_center,transparent_40%,black)] pointer-events-none"
-      />
-      <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 border border-primary/20 shadow-[0_0_15px_-2px_hsl(var(--primary)/0.3)]">
-        <div className="text-primary">
-          {icon}
+      <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-primary via-accent to-blue-400 opacity-0 group-hover:opacity-70 transition-opacity duration-300" />
+      <div className="relative p-6 bg-card/80 backdrop-blur-sm rounded-xl text-center flex flex-col items-center h-full">
+        <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 border border-primary/20 shadow-[0_0_15px_-2px_hsl(var(--primary)/0.3)]">
+          <div className="text-primary">
+            {icon}
+          </div>
         </div>
+        <h3 className="text-xl font-semibold mb-2">{title}</h3>
+        <p className="text-muted-foreground text-sm flex-grow">{description}</p>
       </div>
-      <h3 className="text-xl font-semibold mb-2">{title}</h3>
-      <p className="text-muted-foreground text-sm">{description}</p>
     </motion.div>
   );
 };
@@ -425,6 +418,8 @@ export const products = [
       "https://aceternity.com/images/products/thumbnails/new/efreeinvoice.png",
   },
 ];
+
+    
 
     
 
