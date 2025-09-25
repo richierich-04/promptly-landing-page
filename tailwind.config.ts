@@ -34,7 +34,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
+        body: ['"Space Grotesk"', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
