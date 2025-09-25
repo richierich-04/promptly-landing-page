@@ -3,13 +3,26 @@ import React from "react";
 import { HeroParallax } from "@/components/ui/hero-parallax";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Code2, Bug, TestTube, FileText, Rocket } from "lucide-react";
+import { Code2, Bug, TestTube, FileText, Rocket, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Home() {
   return (
     <>
-      <HeroParallax products={products} />
+      <div className="relative">
+        <header className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center p-4 container mx-auto">
+          <Link href="/" className="flex items-center gap-2">
+            <Sparkles className="w-8 h-8 text-primary" />
+            <span className="text-xl font-bold font-headline">Neon Board</span>
+          </Link>
+          <Link href="/dashboard">
+            <Button size="lg" className="bg-gradient-to-r from-primary to-accent text-primary-foreground hover:scale-105 hover:shadow-lg transition-all duration-300">
+              Get Started
+            </Button>
+          </Link>
+        </header>
+        <HeroParallax products={products} />
+      </div>
       <div className="bg-background relative z-20">
         <div className="container mx-auto px-4 py-20 md:py-32">
           <div className="text-center max-w-4xl mx-auto">

@@ -114,13 +114,6 @@ export const Header = () => {
         We are a team of passionate developers and designers that love to build
         amazing products.
       </p>
-      <div className="mt-8">
-        <Link href="/dashboard">
-          <Button size="lg" className="bg-primary/90 text-primary-foreground hover:bg-primary shadow-[0_0_20px_theme(colors.primary/0.5)] hover:shadow-[0_0_30px_theme(colors.primary/0.7)] transition-shadow duration-300">
-            Get Started
-          </Button>
-        </Link>
-      </div>
     </div>
   );
 };
