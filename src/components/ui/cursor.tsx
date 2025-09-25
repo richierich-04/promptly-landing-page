@@ -20,7 +20,7 @@ export const Cursor = () => {
 
   return (
     <motion.div
-      className="pointer-events-none fixed -translate-x-1/2 -translate-y-1/2 z-[9999] h-8 w-8 rounded-full bg-[radial-gradient(circle_at_center,_rgba(168,85,247,0.4)_0%,_rgba(168,85,247,0)_60%)]"
+      className="pointer-events-none fixed -translate-x-1/2 -translate-y-1/2 z-[9999] h-12 w-12 rounded-full bg-[radial-gradient(circle_at_center,_rgba(168,85,247,0.4)_0%,_rgba(168,85,247,0)_60%)]"
       style={{
         left: mousePosition.x,
         top: mousePosition.y,
