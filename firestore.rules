@@ -1,0 +1,108 @@
+/**
+ * @fileoverview Firestore Security Rules for Neon Board application.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model, where each user has full control over their own data,
+ * and no access to other users' data. This is achieved through path-based authorization and data denormalization.
+ *
+ * Data Structure:
+ * The data is organized hierarchically under the `/users/{userId}` collection. Each user owns a set of projects
+ * and workspaces stored in subcollections under their respective user document:
+ *   - `/users/{userId}`: User profile information.
+ *   - `/users/{userId}/projects/{projectId}`: Project data owned by the user.
+ *   - `/users/{userId}/workspaces/{workspaceId}`: Workspace data owned by the user.
+ *
+ * Key Security Decisions:
+ * - Users can only create, read, update, and delete their own user document.
+ * - Users can only create, read, update, and delete projects and workspaces under their own user document.
+ * - Listing of all users is disallowed.
+ * - Data validation is limited to authorization-critical fields to enable rapid prototyping.
+ *
+ * Denormalization for Authorization:
+ * - The `userId` is denormalized (copied) into each `Project` and `Workspace` document. This allows security rules to validate ownership without performing expensive `get()` operations.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Defines a global function to check if the user is signed in.
+     * @path N/A
+     * @allow N/A
+     * @deny N/A
+     * @principle Requires the user to be authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Defines a global function to check if the authenticated user ID matches the provided user ID.
+     * @path N/A
+     * @allow N/A
+     * @deny N/A
+     * @principle Enforces document ownership for writes.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * @description Defines a global function to check if the authenticated user is the owner and the resource exists.
+     * @path N/A
+     * @allow N/A
+     * @deny N/A
+     * @principle Enforces document ownership and existence for updates and deletes.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+    /**
+     * @description Security rules for the /users/{userId} collection.
+     * @path /users/{userId}
+     * @allow (create) User with ID 'user123' creates their own user document.
+     * @deny (create) User with ID 'user123' tries to create a document for 'user456'.
+     * @principle Enforces user ownership for writes; users can only create their own document.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false; // Prevent listing all users
+
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Security rules for the /users/{userId}/projects/{projectId} collection.
+     * @path /users/{userId}/projects/{projectId}
+     * @allow (create) User 'user123' creates a project under their user document.
+     * @deny (create) User 'user123' tries to create a project under 'user456's document.
+     * @principle Enforces user ownership for projects.
+     */
+    match /users/{userId}/projects/{projectId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Security rules for the /users/{userId}/workspaces/{workspaceId} collection.
+     * @path /users/{userId}/workspaces/{workspaceId}
+     * @allow (create) User 'user123' creates a workspace under their user document.
+     * @deny (create) User 'user123' tries to create a workspace under 'user456's document.
+     * @principle Enforces user ownership for workspaces.
+     */
+    match /users/{userId}/workspaces/{workspaceId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
+    }
+  }
+}

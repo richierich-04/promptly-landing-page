@@ -1,38 +1,39 @@
 'use client';
-import React, {useEffect} from 'react';
-import {useUser} from '@/firebase';
-import {getAuth} from 'firebase/auth';
-import {errorEmitter} from '@/firebase/error-emitter';
 
+import { useState, useEffect } from 'react';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
+
+/**
+ * An invisible component that listens for globally emitted 'permission-error' events.
+ * It throws any received error to be caught by Next.js's global-error.tsx.
+ */
 export function FirebaseErrorListener() {
-  const {user} = useUser();
+  // Use the specific error type for the state for type safety.
+  const [error, setError] = useState<FirestorePermissionError | null>(null);
+
   useEffect(() => {
-    errorEmitter.on('permission-error', async (error) => {
-      const auth = getAuth();
-      const updatedContext = {
-        ...error.context,
-        auth: user
-          ? {
-              uid: user.uid,
-              token: await user.getIdTokenResult(),
-            }
-          : null,
-      };
-      throw new Error(
-        `FirestoreError: Missing or insufficient permissions: The following request was denied by Firestore Security Rules:\n${JSON.stringify(
-          updatedContext,
-          null,
-          2
-        )}`
-      );
-    });
-
-    return () => {
-      errorEmitter.off('permission-error', () => {});
+    // The callback now expects a strongly-typed error, matching the event payload.
+    const handleError = (error: FirestorePermissionError) => {
+      // Set error in state to trigger a re-render.
+      setError(error);
     };
-  }, [user]);
 
-  return <></>;
+    // The typed emitter will enforce that the callback for 'permission-error'
+    // matches the expected payload type (FirestorePermissionError).
+    errorEmitter.on('permission-error', handleError);
+
+    // Unsubscribe on unmount to prevent memory leaks.
+    return () => {
+      errorEmitter.off('permission-error', handleError);
+    };
+  }, []);
+
+  // On re-render, if an error exists in state, throw it.
+  if (error) {
+    throw error;
+  }
+
+  // This component renders nothing.
+  return null;
 }
-
-    
