@@ -21,6 +21,28 @@ const GoogleIcon = () => (
   </svg>
 );
 
+const handleSignIn = async (e: React.FormEvent) => {
+  e.preventDefault();
+  // TODO: Replace with a call to your Django backend API
+  // Example:
+  // const response = await fetch('/api/login', { method: 'POST', ... });
+  // const data = await response.json();
+  // if (data.token) {
+  //   localStorage.setItem('token', data.token);
+  //   window.location.href = '/dashboard';
+  // }
+  alert('Signing in...');
+  window.location.href = '/dashboard';
+};
+
+const handleOAuth = (provider: 'google' | 'github') => {
+  // TODO: Replace this with the redirect to your Django backend's OAuth URL
+  // Example:
+  // window.location.href = `/api/auth/${provider}`;
+  alert(`Signing in with ${provider}...`);
+  window.location.href = '/dashboard';
+};
+
 
 export default function Home() {
   return (
@@ -58,7 +80,7 @@ export default function Home() {
                     </DialogDescription>
                   </DialogHeader>
 
-                  <form className="space-y-4">
+                  <form className="space-y-4" onSubmit={handleSignIn}>
                     <div className="space-y-2">
                       <Label htmlFor="email">Email</Label>
                       <Input id="email" type="email" placeholder="alex@example.com" />
@@ -67,8 +89,8 @@ export default function Home() {
                       <Label htmlFor="password">Password</Label>
                       <Input id="password" type="password" />
                     </div>
-                    <Button asChild type="submit" className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground hover:scale-105 hover:shadow-lg transition-all duration-300">
-                      <Link href="/dashboard">Sign In</Link>
+                    <Button type="submit" className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground hover:scale-105 hover:shadow-lg transition-all duration-300">
+                      Sign In
                     </Button>
                   </form>
 
@@ -84,17 +106,13 @@ export default function Home() {
                   </div>
 
                   <div className="flex flex-col gap-4">
-                    <Button asChild variant="outline" className="w-full">
-                      <Link href="/dashboard">
-                        <GoogleIcon />
-                        Continue with Google
-                      </Link>
+                    <Button variant="outline" className="w-full" onClick={() => handleOAuth('google')}>
+                      <GoogleIcon />
+                      Continue with Google
                     </Button>
-                    <Button asChild variant="outline" className="w-full">
-                      <Link href="/dashboard">
-                        <Github className="mr-2 h-5 w-5" />
-                        Continue with GitHub
-                      </Link>
+                    <Button variant="outline" className="w-full" onClick={() => handleOAuth('github')}>
+                      <Github className="mr-2 h-5 w-5" />
+                      Continue with GitHub
                     </Button>
                   </div>
                 </div>
@@ -185,7 +203,7 @@ export default function Home() {
                         </DialogDescription>
                       </DialogHeader>
 
-                      <form className="space-y-4">
+                      <form className="space-y-4" onSubmit={handleSignIn}>
                         <div className="space-y-2">
                           <Label htmlFor="email-2">Email</Label>
                           <Input id="email-2" type="email" placeholder="alex@example.com" />
@@ -194,8 +212,8 @@ export default function Home() {
                           <Label htmlFor="password-2">Password</Label>
                           <Input id="password-2" type="password" />
                         </div>
-                        <Button asChild type="submit" className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground hover:scale-105 hover:shadow-lg transition-all duration-300">
-                          <Link href="/dashboard">Sign In</Link>
+                        <Button type="submit" className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground hover:scale-105 hover:shadow-lg transition-all duration-300">
+                          Sign In
                         </Button>
                       </form>
 
@@ -211,18 +229,14 @@ export default function Home() {
                       </div>
 
                       <div className="flex flex-col gap-4">
-                        <Button asChild variant="outline" className="w-full">
-                          <Link href="/dashboard">
+                         <Button variant="outline" className="w-full" onClick={() => handleOAuth('google')}>
                             <GoogleIcon />
                             Continue with Google
-                          </Link>
-                        </Button>
-                        <Button asChild variant="outline" className="w-full">
-                          <Link href="/dashboard">
+                         </Button>
+                         <Button variant="outline" className="w-full" onClick={() => handleOAuth('github')}>
                             <Github className="mr-2 h-5 w-5" />
                             Continue with GitHub
-                          </Link>
-                        </Button>
+                          </Button>
                       </div>
                     </div>
                   </div>
@@ -418,9 +432,5 @@ export const products = [
       "https://aceternity.com/images/products/thumbnails/new/efreeinvoice.png",
   },
 ];
-
-    
-
-    
 
     
