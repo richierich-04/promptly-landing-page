@@ -1,39 +1,37 @@
 {
   "entities": {
-    "User": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "User",
+    "UserProfile": {
+      "title": "User Profile",
       "type": "object",
-      "description": "Represents a user of the Neon Board application.",
+      "description": "Represents a user's profile in the application.",
       "properties": {
-        "id": {
+        "uid": {
           "type": "string",
-          "description": "Unique identifier for the user entity."
+          "description": "The user's unique ID from Firebase Authentication."
         },
         "email": {
           "type": "string",
-          "description": "User's email address.",
-          "format": "email"
+          "format": "email",
+          "description": "The user's email address."
         },
-        "name": {
+        "displayName": {
           "type": "string",
-          "description": "User's full name."
+          "description": "The user's display name."
+        },
+        "photoURL": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the user's profile picture."
         },
         "createdAt": {
           "type": "string",
-          "description": "Timestamp indicating when the user account was created.",
-          "format": "date-time"
-        },
-        "lastLogin": {
-          "type": "string",
-          "description": "Timestamp indicating the user's last login.",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "Timestamp indicating when the user profile was created."
         }
       },
       "required": [
-        "id",
+        "uid",
         "email",
-        "name",
         "createdAt"
       ]
     },
@@ -129,7 +127,9 @@
   "auth": {
     "providers": [
       "password",
-      "anonymous"
+      "anonymous",
+      "google.com",
+      "github.com"
     ]
   },
   "firestore": {
@@ -137,15 +137,15 @@
       {
         "path": "/users/{userId}",
         "definition": {
-          "entityName": "User",
+          "entityName": "UserProfile",
           "schema": {
-            "$ref": "#/backend/entities/User"
+            "$ref": "#/backend/entities/UserProfile"
           },
-          "description": "Stores user data. Uses path-based ownership for security.",
+          "description": "Stores user profile data. Uses path-based ownership for security.",
           "params": [
             {
               "name": "userId",
-              "description": "The unique ID of the user."
+              "description": "The unique ID of the user, matching the Firebase Auth UID."
             }
           ]
         }
@@ -190,7 +190,6 @@
           ]
         }
       }
-    ],
-    "reasoning": "The Firestore structure is designed to ensure security, scalability, and ease of debugging, adhering to the principles of Authorization Independence, Clarity of Intent, DBAC, and QAPs. Authorization independence is achieved through denormalization of user IDs into subcollections, eliminating the need for `get()` calls in security rules and enabling atomic operations. Structural segregation is maintained by keeping data with different access needs in separate collections. Access modeling is consistently applied using path-based ownership for user-owned data. Data clarity and predictability are enhanced through explicit state modeling and consistent naming conventions.\n\nSpecifically:\n\n*   **Users:** User data is stored in `/users/{userId}` using path-based ownership, providing easy management and secure access to individual user data. This segregation simplifies security rules, as access is inherently limited to the specific user.\n*   **Projects:** Project data is stored in `/users/{userId}/projects/{projectId}`. This structure establishes a clear ownership relationship, ensuring that only the owning user can manage their projects.  The `userId` is denormalized into the project document itself, enabling Authorization Independence.\n*   **Workspaces:** Workspace data is stored in `/users/{userId}/workspaces/{workspaceId}` to represent the one-to-many relationship between users and workspaces. Similar to projects, the `userId` is denormalized into the workspace document.\n\nThis structure supports the required QAPs. Secure list operations are possible because each collection's security rules can be written without needing to filter based on data content. The path-based ownership model inherently restricts list operations to the current user's data, ensuring that users can only list projects and workspaces they own."
+    ]
   }
 }
