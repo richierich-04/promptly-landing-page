@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { signInWithGithub, signInWithGoogle } from "@/firebase/auth";
 
 const GoogleIcon = () => (
   <svg className="w-5 h-5 mr-2" viewBox="0 0 48 48">
@@ -23,24 +24,27 @@ const GoogleIcon = () => (
 
 const handleSignIn = async (e: React.FormEvent) => {
   e.preventDefault();
-  // TODO: Replace with a call to your Django backend API
-  // Example:
-  // const response = await fetch('/api/login', { method: 'POST', ... });
-  // const data = await response.json();
-  // if (data.token) {
-  //   localStorage.setItem('token', data.token);
-  //   window.location.href = '/dashboard';
-  // }
-  alert('Signing in...');
-  window.location.href = '/dashboard';
+  // This is a placeholder for email/password sign-in.
+  // The logic needs to be implemented using Firebase Authentication.
+  alert('Email/password sign in not implemented yet.');
 };
 
-const handleOAuth = (provider: 'google' | 'github') => {
-  // TODO: Replace this with the redirect to your Django backend's OAuth URL
-  // Example:
-  // window.location.href = `/api/auth/${provider}`;
-  alert(`Signing in with ${provider}...`);
-  window.location.href = '/dashboard';
+const handleOAuth = async (provider: 'google' | 'github') => {
+  try {
+    let userCredential;
+    if (provider === 'google') {
+      userCredential = await signInWithGoogle();
+    } else {
+      userCredential = await signInWithGithub();
+    }
+    
+    if (userCredential?.user) {
+      window.location.href = '/dashboard';
+    }
+  } catch (error) {
+    console.error(`Error signing in with ${provider}`, error);
+    // You might want to show a toast notification to the user here.
+  }
 };
 
 
